@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TacTix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Start Screen -->
+  <div id="startScreen">
+    <h1>TacTix</h1>
+    <button onclick="showModeSelect()">Start Game</button>
+    <button onclick="showRules()" class="rules-btn">📜 Show Rules</button>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rulesModal">
+    <div class="rules-content">
+      <h2>Game Rules</h2>
+      <ol>
+        <li>The game is played on a 4×4 grid.</li>
+        <li>Two players take turns (you can play vs AI or another player).</li>
+        <li>On your turn, select one or more adjacent cells in the same row or column.</li>
+        <li>Selected cells must form an unbroken line (no gaps between them).</li>
+        <li>The player who removes the last remaining cell(s) wins the game.</li>
+      </ol>
+      <button onclick="hideRules()">Got it!</button>
+    </div>
+  </div>
+
+  <!-- Mode Selection -->
+  <div id="modeSelect" class="hidden">
+    <h2>Select Game Mode</h2>
+    <button onclick="startGame('pvp')">2 Players</button>
+    <button onclick="showAIOptions()">Play vs AI</button>
+  </div>
+
+  <!-- AI Role Selection -->
+  <div id="aiOptions" class="hidden">
+    <h3>Who do you want to be?</h3>
+    <button onclick="startGame('ai', 2)">Be Player 1</button>
+    <button onclick="startGame('ai', 1)">Be Player 2</button>
+  </div>
+
+  <!-- Game Container -->
+  <div id="gameContainer" class="hidden">
+    <h2 id="status">Status</h2>
+    <div id="board" class="grid"></div>
+
+    <div style="margin-top: 15px;">
+      <button onclick="confirmMove()">✅ Confirm Move</button>
+      <button onclick="clearSelection()">❌ Clear Selection</button>
+    </div>
+
+    <div style="margin-top: 15px;">
+      <button id="restartButton" class="hidden" onclick="goHome()">🏠 Play Again</button>
+    </div>
+  </div>
+
+  <!-- Notification Popup -->
+  <div id="notification" class="hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
